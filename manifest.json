@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Scora Table Copier",
+  "version": "2.0",
+  "description": "出席状況一覧のテーブルデータをクリップボードにコピーします。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
