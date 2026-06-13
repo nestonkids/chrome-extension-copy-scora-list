@@ -52,7 +52,7 @@
 ## 2. ファイル構成
 
 ```text
-copy-scora-list/
+copy-schola-list/
 ├── manifest.json      # 拡張機能のメタデータ、権限設定、アイコン、content script / background
 ├── popup.html         # ポップアップ画面のUI
 ├── popup.js           # コピー処理およびアクティブタブ内のテーブル解析ロジック
@@ -77,12 +77,12 @@ copy-scora-list/
 
 ## 3. ソースコード詳細
 
-### 3.1. [manifest.json](file:///C:/Users/yu-chan/data/projects/copy-scora-list/manifest.json)
+### 3.1. [manifest.json](file:///C:/Users/yu-chan/data/projects/copy-schola-list/manifest.json)
 ```json
 {
   "manifest_version": 3,
-  "name": "Scora Table Copier",
-  "version": "0.1.0",
+  "name": "copy-schola-list",
+  "version": "0.1.1",
   "description": "出席状況一覧のテーブルデータをクリップボードにコピーします。",
   "permissions": [
     "activeTab",
@@ -116,7 +116,7 @@ copy-scora-list/
 }
 ```
 
-### 3.4. [detect.js](file:///C:/Users/yu-chan/data/projects/copy-scora-list/detect.js)
+### 3.4. [detect.js](file:///C:/Users/yu-chan/data/projects/copy-schola-list/detect.js)
 対象サイト（`buscatch.net` の `/sc/admin/` 配下）でのみ実行され、対象テーブルがあれば background に通知します。
 ```javascript
 (function () {
@@ -126,7 +126,7 @@ copy-scora-list/
 })();
 ```
 
-### 3.5. [background.js](file:///C:/Users/yu-chan/data/projects/copy-scora-list/background.js)
+### 3.5. [background.js](file:///C:/Users/yu-chan/data/projects/copy-schola-list/background.js)
 ツールバーアイコンの青（有効）/グレー（無効）を切り替える service worker。
 ```javascript
 const ICON_BLUE = {
@@ -163,7 +163,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 });
 ```
 
-### 3.2. [popup.html](file:///C:/Users/yu-chan/data/projects/copy-scora-list/popup.html)
+### 3.2. [popup.html](file:///C:/Users/yu-chan/data/projects/copy-schola-list/popup.html)
 ```html
 <!DOCTYPE html>
 <html lang="ja">
@@ -248,7 +248,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 </html>
 ```
 
-### 3.3. [popup.js](file:///C:/Users/yu-chan/data/projects/copy-scora-list/popup.js)
+### 3.3. [popup.js](file:///C:/Users/yu-chan/data/projects/copy-schola-list/popup.js)
 ```javascript
 const copyBtn = document.getElementById('copy-btn');
 const statusDiv = document.getElementById('status');
