@@ -1,0 +1,46 @@
+name: Release
+
+# バージョンタグ（例: v0.1.0）を push したときに、拡張機能を zip 化して
+# 同名タグの GitHub Release に添付する。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify manifest version matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION="$(jq -r .version manifest.json)"
+          echo "tag=$TAG manifest=$VERSION"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::タグ ($TAG) と manifest.json の version ($VERSION) が一致しません。"
+            exit 1
+          fi
+
+      - name: Package extension
+        run: |
+          ZIP="scora-table-copier-${GITHUB_REF_NAME}.zip"
+          zip -r "$ZIP" \
+            manifest.json \
+            popup.html \
+            popup.js \
+            detect.js \
+            background.js \
+            icons
+          echo "ZIP_NAME=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Create Release and upload package
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP_NAME }}
+          generate_release_notes: true
